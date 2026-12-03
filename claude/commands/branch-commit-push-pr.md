@@ -10,7 +10,7 @@ description: ブランチ作成→コミット→プッシュ→PR作成を一�
 ## 手順
 
 1. `git status` と `git diff --stat` と `git log --oneline -5` を並列実行し、現在の状態を把握する
-2. **【必須】** `.github/PULL_REQUEST_TEMPLATE.md`（大文字小文字の両パターン）が存在するかGlobで検索し、存在すればReadツールで内容を読む。このステップは絶対にスキップしないこと
+2. `.github/PULL_REQUEST_TEMPLATE.md`（大文字小文字の両パターン）が存在するかGlobで検索し、存在すればReadツールで内容を読む。PR本文の構成がテンプレートで決まるため、手順3より前に済ませる
 3. 変更内容を分析し、以下を決定する:
    - ブランチ名（Conventional Commits形式のプレフィックス: feature/, fix/, refactor/ など）
    - コミットメッセージ（Conventional Commits形式、日本語で体言止め）
@@ -18,7 +18,7 @@ description: ブランチ作成→コミット→プッシュ→PR作成を一�
 4. ユーザーに以下を確認する（AskUserQuestion）:
    - ブランチ名
    - コミットメッセージ
-   - ベースブランチ（デフォルト: main）
+   - ベースブランチ（デフォルト: `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` の結果）
 5. 承認後、以下を順次実行:
    - `git checkout -b <ブランチ名>`
    - 対象ファイルを `git add`（.env, credentials等の機密ファイルは除外）
@@ -30,7 +30,7 @@ description: ブランチ作成→コミット→プッシュ→PR作成を一�
 ## PRテンプレートの扱い
 
 - リポジトリルートから `.github/PULL_REQUEST_TEMPLATE.md` をGlobで探す（大文字小文字両方のパターンで検索）
-- テンプレートが存在する場合、**必ず**そのセクション構成に従ってPR bodyを作成する
+- テンプレートが存在する場合、そのセクション構成に従ってPR bodyを作成する
 - テンプレート内のプレースホルダー（`***` や説明文）は変更内容に基づいて埋める
 - Jira Ticket等の情報が不明な場合はプレースホルダーのまま残す
 - テンプレートが存在しない場合は、デフォルトのSummary + Test plan形式を使う
